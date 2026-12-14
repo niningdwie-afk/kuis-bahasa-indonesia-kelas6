@@ -791,11 +791,6 @@
               <button type="button" onclick="startQuiz()" class="btn btn-primary btn-block">
                 ${hasProgress ? `Lanjutkan Ujian (${answeredCount}/${QUESTIONS.length}) 🚀` : 'Mulai Ujian Sekarang 🚀'}
               </button>
-              ${hasProgress ? `
-                <button type="button" onclick="resetQuiz()" class="btn btn-block">
-                  Mulai dari Awal 🔄
-                </button>
-              ` : ''}
             </div>
           </div>
         </div>
@@ -884,8 +879,7 @@
           <div class="card stack" style="gap:10px; padding:14px;">
             <div class="row-between">
               <div class="row" style="gap:8px;">
-                <button type="button" onclick="goHome()" class="btn btn-sm" title="Halaman Awal">🏠</button>
-                <strong class="text-sm">${escapeHtml(state.studentName || 'Siswa')} · ${escapeHtml(state.studentClass || '')}</strong>
+                <strong class="text-sm">👤 ${escapeHtml(state.studentName || 'Siswa')} · Kelas ${escapeHtml(state.studentClass || '')}</strong>
               </div>
               <div class="row" style="gap:6px;">
                 <button type="button" onclick="toggleMap()" class="btn btn-sm">🗺️ ${answeredCount}/${QUESTIONS.length}</button>
@@ -922,7 +916,12 @@
           ${state.showFinishModal ? `
             <div class="card box-warn stack text-center fade-in">
               <div style="font-weight:800; font-size:16px;">🤔 Yakin ingin menyelesaikan ujian?</div>
-              <p class="text-sm">Masih ada <strong>${QUESTIONS.length - answeredCount} soal</strong> yang belum dijawab.</p>
+              <p class="text-sm">
+                ${QUESTIONS.length - answeredCount > 0
+                  ? `Masih ada <strong>${QUESTIONS.length - answeredCount} soal</strong> yang belum dijawab. `
+                  : ''}
+                Setelah selesai, jawaban <strong>tidak dapat diubah lagi</strong>.
+              </p>
               <div class="nav-bar">
                 <button type="button" onclick="closeFinishModal()" class="btn">Cek Lagi</button>
                 <button type="button" onclick="finishNow()" class="btn btn-success">Ya, Selesai ✓</button>
@@ -949,7 +948,7 @@
       `;
     }
 
-    // ---------------- RENDER: FINISH SCREEN (NO ANSWER KEY REVEALED) ----------------
+    // ---------------- RENDER: FINISH SCREEN (LOCKED, NO RETAKE / NO EDIT / NO PEMBAHASAN) ----------------
     function renderResults() {
       const answeredCount = countAnswered();
       return `
@@ -962,7 +961,7 @@
             </p>
 
             <div class="box-ok text-sm">
-              Kamu telah menjawab <strong>${answeredCount} dari ${QUESTIONS.length} soal</strong>.<br />
+              Kamu telah menjawab <strong>${answeredCount} dari ${QUESTIONS.length} soal</strong> dan jawabanmu sudah dikunci.<br />
               Silakan klik tombol hijau di bawah ini untuk mengirim hasil ujianmu ke WhatsApp Ibu Guru!
             </div>
 
@@ -970,9 +969,6 @@
               <a href="${buildWhatsAppUrl()}" target="_blank" rel="noopener" class="btn btn-wa btn-block">
                 📲 Kirim Hasil ke WhatsApp Ibu Guru
               </a>
-              <button type="button" onclick="backToQuiz()" class="btn btn-block">
-                ✏️ Kembali Cek Jawaban
-              </button>
             </div>
           </div>
         </div>
@@ -1009,19 +1005,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function goHome() { state.screen = 'welcome'; state.showMap = false; saveState(); render(); }
-    function backToQuiz() { state.screen = 'quiz'; saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-
-    function resetQuiz() {
-      state.answers = {};
-      state.currentIndex = 0;
-      state.showMap = false;
-      state.showFinishModal = false;
-      state.screen = 'quiz';
-      saveState(); render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     function selectMcq(qid, key) {
       state.answers[qid] = key;
       saveState(); render();
@@ -1045,10 +1028,8 @@
     function nextQuestion() { if (state.currentIndex < QUESTIONS.length - 1) goToQuestion(state.currentIndex + 1); }
 
     function confirmFinish() {
-      if (QUESTIONS.length - countAnswered() > 0) {
-        state.showFinishModal = true; render(); return;
-      }
-      finishNow();
+      state.showFinishModal = true;
+      render();
     }
 
     function closeFinishModal() { state.showFinishModal = false; render(); }
