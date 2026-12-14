@@ -840,12 +840,16 @@
       C: { title: 'Bagian C · Uraian', icon: '📝' }
     };
 
-    const STORAGE_KEY = 'kuis_bindo_k6_hp_v1';
+    const STORAGE_KEY = 'kuis_bindo_k6_hp_v2';
+    // Tempel URL Web App Google Apps Script di sini agar jawaban otomatis masuk ke Google Sheet:
+    const GOOGLE_SHEET_WEBHOOK_URL = '';
 
     let state = {
       screen: 'welcome',
       studentName: '',
-      mode: 'practice',
+      studentClass: '',
+      nameError: '',
+      mode: 'exam',
       currentIndex: 0,
       answers: {},
       checkedPractice: {},
@@ -854,7 +858,8 @@
       showMap: false,
       showFinishModal: false,
       essayRatings: {},
-      reviewFilter: 'all'
+      reviewFilter: 'all',
+      submitStatus: 'idle' // 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured'
     };
 
     function loadState() {
@@ -935,17 +940,71 @@
       };
     }
 
+    function buildWrongDetail() {
+      const wrongList = [];
+      QUESTIONS.forEach(q => {
+        if (q.type === 'mcq') {
+          const u = state.answers[q.id] || '-';
+          if (u !== q.answer) wrongList.push(`A${q.number}(${u})`);
+        } else if (q.type === 'fill') {
+          const u = (state.answers[q.id] || '-').trim();
+          if (!isFillCorrect(q, u)) wrongList.push(`B${q.number}(${u || '-'})`);
+        }
+      });
+      return wrongList.length ? wrongList.join(', ') : 'Tidak ada (Semua benar!)';
+    }
+
+    async function submitToGoogleSheet() {
+      if (!GOOGLE_SHEET_WEBHOOK_URL) {
+        state.submitStatus = 'unconfigured';
+        render();
+        return;
+      }
+      state.submitStatus = 'sending';
+      render();
+
+      const s = computeScores();
+      const payload = {
+        waktu: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+        nama: state.studentName || 'Tanpa Nama',
+        kelas: state.studentClass || '-',
+        benarA: s.mcqCorrect,
+        benarB: s.fillCorrect,
+        skorOtomatis: s.autoPercent,
+        detailSalah: buildWrongDetail(),
+        c1: (state.answers['C1'] || '-').trim(),
+        c2: (state.answers['C2'] || '-').trim(),
+        c3: (state.answers['C3'] || '-').trim(),
+        c4: (state.answers['C4'] || '-').trim(),
+        c5: (state.answers['C5'] || '-').trim()
+      };
+
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        state.submitStatus = 'sent';
+        saveState();
+        render();
+      } catch (err) {
+        state.submitStatus = 'error';
+        render();
+      }
+    }
+
     function buildWhatsAppUrl() {
       const s = computeScores();
       const nama = state.studentName ? state.studentName : 'Siswa Kelas 6';
+      const kelas = state.studentClass ? ` (${state.studentClass})` : '';
       let msg = `Halo, ini hasil Kuis Bahasa Indonesia Kelas 6:\n`;
-      msg += `Nama: ${nama}\n`;
+      msg += `Nama: ${nama}${kelas}\n`;
       msg += `• Bagian A (Pilihan Ganda): ${s.mcqCorrect}/${s.mcqTotal} benar\n`;
       msg += `• Bagian B (Isian Singkat): ${s.fillCorrect}/${s.fillTotal} benar\n`;
       msg += `• Skor Otomatis (A+B): ${s.autoPercent}/100\n`;
-      if (s.essayRatedCount > 0) {
-        msg += `• Nilai Gabungan (dengan Uraian): ${s.totalCombined}/100\n`;
-      }
+      msg += `• Detail Salah A & B: ${buildWrongDetail()}\n`;
       msg += `\nJawaban Bagian C (Uraian):\n`;
       QUESTIONS.filter(q => q.type === 'essay').forEach(q => {
         const ans = (state.answers[q.id] || '-').trim();
@@ -984,12 +1043,21 @@
           </div>
 
           <div class="card stack">
-            <div class="stack" style="gap:6px;">
-              <label for="nameInput" style="font-weight:700; font-size:14px;">
-                Siapa nama panggilanmu? <span class="muted" style="font-weight:400;">(opsional)</span>
-              </label>
-              <input id="nameInput" class="input" type="text" placeholder="Contoh: Raka, Aisyah, Budi..." value="${escapeHtml(state.studentName)}" />
+            <div class="grid-2">
+              <div class="stack" style="gap:6px;">
+                <label for="nameInput" style="font-weight:700; font-size:14px;">
+                  Nama Lengkap Siswa <span style="color:var(--error);">*</span>
+                </label>
+                <input id="nameInput" class="input ${state.nameError ? 'input-err' : ''}" type="text" placeholder="Tulis nama lengkapmu..." value="${escapeHtml(state.studentName)}" />
+              </div>
+              <div class="stack" style="gap:6px;">
+                <label for="classInput" style="font-weight:700; font-size:14px;">
+                  Kelas <span class="muted" style="font-weight:400;">(opsional)</span>
+                </label>
+                <input id="classInput" class="input" type="text" placeholder="Contoh: 6A, 6B..." value="${escapeHtml(state.studentClass)}" />
+              </div>
             </div>
+            ${state.nameError ? `<div class="box-err text-xs" style="font-weight:700;">⚠️ ${escapeHtml(state.nameError)}</div>` : ''}
 
             <div class="stack" style="gap:8px;">
               <div style="font-weight:700; font-size:14px;">Pilih cara mengerjakan:</div>
@@ -1311,9 +1379,25 @@
               <p class="text-xs muted">Cek jawaban <strong>Bagian C (Uraian)</strong> dengan contoh jawaban di bawah bersama guru atau orang tua ya!</p>
             `}
 
+            ${state.submitStatus === 'sending' ? `
+              <div class="box-info text-sm" style="font-weight:700;">⏳ Sedang menyimpan jawabanmu ke Google Sheet Ibu Guru...</div>
+            ` : state.submitStatus === 'sent' ? `
+              <div class="box-ok text-sm" style="font-weight:700;">✅ Jawabanmu berhasil tersimpan otomatis di Google Sheet Ibu Guru!</div>
+            ` : state.submitStatus === 'error' ? `
+              <div class="box-err stack" style="gap:8px;">
+                <div class="text-sm" style="font-weight:700;">⚠️ Gagal mengirim otomatis (cek sinyal internet).</div>
+                <button type="button" onclick="submitToGoogleSheet()" class="btn btn-primary btn-sm">Coba Kirim Lagi 🔄</button>
+              </div>
+            ` : ''}
+
             <div class="stack no-print" style="gap:8px; margin-top:4px;">
+              ${state.submitStatus !== 'sent' && GOOGLE_SHEET_WEBHOOK_URL ? `
+                <button type="button" onclick="submitToGoogleSheet()" class="btn btn-success btn-block">
+                  📤 Kirim Jawaban ke Google Sheet Guru
+                </button>
+              ` : ''}
               <a href="${buildWhatsAppUrl()}" target="_blank" rel="noopener" class="btn btn-wa btn-block">
-                📲 Kirim Hasil ke WhatsApp Guru / Orang Tua
+                📲 Kirim Salinan ke WhatsApp (Opsional)
               </a>
               <div class="nav-bar">
                 <button type="button" onclick="backToQuiz()" class="btn">✏️ Ubah Jawaban</button>
@@ -1411,7 +1495,15 @@
     function setMode(m) { state.mode = m; saveState(); render(); }
     function startQuiz() {
       const el = document.getElementById('nameInput');
+      const clsEl = document.getElementById('classInput');
       if (el) state.studentName = el.value.trim();
+      if (clsEl) state.studentClass = clsEl.value.trim();
+      if (!state.studentName) {
+        state.nameError = 'Tolong isi Nama Lengkap terlebih dahulu sebelum mulai ya!';
+        render();
+        return;
+      }
+      state.nameError = '';
       state.screen = 'quiz';
       saveState(); render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1421,7 +1513,7 @@
     function resetQuiz() {
       state.answers = {}; state.checkedPractice = {}; state.hintsShown = {};
       state.essayRatings = {}; state.currentIndex = 0; state.showMap = false;
-      state.showFinishModal = false; state.screen = 'quiz';
+      state.showFinishModal = false; state.submitStatus = 'idle'; state.screen = 'quiz';
       saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     function selectMcq(qid, key) {
@@ -1464,6 +1556,7 @@
     function finishNow() {
       state.showFinishModal = false; state.showMap = false; state.screen = 'results';
       saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      submitToGoogleSheet();
     }
     function setReviewFilter(f) { state.reviewFilter = f; render(); }
     function rateEssay(qid, r) { state.essayRatings[qid] = r; saveState(); render(); }
