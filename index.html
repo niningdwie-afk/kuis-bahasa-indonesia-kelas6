@@ -6,23 +6,24 @@
   <title>Ujian Bahasa Indonesia Kelas 6</title>
   <style>
     :root {
-      --bg: #f0f7ff;
+      --bg: #f6f0ff;
       --card: #ffffff;
-      --border: #dbeafe;
-      --border-strong: #bfdbfe;
-      --text: #1e293b;
-      --muted: #64748b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
+      --border: #e9d5ff;
+      --border-strong: #d8b4fe;
+      --text: #2e1065;
+      --muted: #6b5b7b;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --primary-soft: #f3e8ff;
+      --accent-pink: #ec4899;
       --success: #16a34a;
       --success-soft: #dcfce7;
       --error: #dc2626;
       --error-soft: #fee2e2;
       --warning: #d97706;
       --warning-soft: #fef3c7;
-      --radius: 16px;
-      --shadow: 0 2px 10px rgba(37, 99, 235, 0.08);
+      --radius: 18px;
+      --shadow: 0 4px 16px rgba(124, 58, 237, 0.11);
     }
 
     * {
@@ -35,23 +36,47 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(216, 180, 254, 0.45) 0%, transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(244, 114, 182, 0.2) 0%, transparent 42%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' opacity='0.22'%3E%3Cg transform='translate(20 20)'%3E%3Ccircle cx='0' cy='-7' r='5' fill='%23a855f7'/%3E%3Ccircle cx='7' cy='-2' r='5' fill='%23c084fc'/%3E%3Ccircle cx='4' cy='6' r='5' fill='%23a855f7'/%3E%3Ccircle cx='-4' cy='6' r='5' fill='%23c084fc'/%3E%3Ccircle cx='-7' cy='-2' r='5' fill='%23a855f7'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23f59e0b'/%3E%3C/g%3E%3Cg transform='translate(72 66) scale(0.85)'%3E%3Ccircle cx='0' cy='-7' r='5' fill='%23ec4899'/%3E%3Ccircle cx='7' cy='-2' r='5' fill='%23f472b6'/%3E%3Ccircle cx='4' cy='6' r='5' fill='%23ec4899'/%3E%3Ccircle cx='-4' cy='6' r='5' fill='%23f472b6'/%3E%3Ccircle cx='-7' cy='-2' r='5' fill='%23ec4899'/%3E%3Ccircle cx='0' cy='0' r='3.5' fill='%23fbbf24'/%3E%3C/g%3E%3Ccircle cx='74' cy='22' r='2.5' fill='%23a855f7'/%3E%3Ccircle cx='22' cy='74' r='2.5' fill='%23f472b6'/%3E%3C/g%3E%3C/svg%3E");
       color: var(--text);
       font-size: 16px;
       line-height: 1.55;
+      min-height: 100vh;
     }
 
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 14px 14px 28px;
+      padding: 16px 14px 32px;
     }
 
     .card {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.96);
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-floral::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #a855f7, #ec4899, #8b5cf6, #c084fc);
+    }
+
+    .floral-ribbon {
+      font-size: 15px;
+      letter-spacing: 6px;
+      opacity: 0.9;
+      user-select: none;
     }
 
     .stack {
@@ -87,7 +112,7 @@
     }
 
     .badge-neutral {
-      background: #f1f5f9;
+      background: #f5f3ff;
       color: var(--muted);
     }
 
@@ -118,7 +143,7 @@
       font-weight: 700;
       padding: 12px 16px;
       min-height: 48px;
-      border-radius: 12px;
+      border-radius: 13px;
       cursor: pointer;
       transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
       text-decoration: none;
@@ -128,22 +153,20 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      border-color: #7c3aed;
       color: #ffffff;
+      box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
     }
-    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    }
 
     .btn-success {
-      background: var(--success);
-      border-color: var(--success);
+      background: linear-gradient(135deg, #9333ea, #c026d3);
+      border-color: #9333ea;
       color: #ffffff;
-    }
-
-    .btn-wa {
-      background: #16a34a;
-      border-color: #16a34a;
-      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(147, 51, 234, 0.24);
     }
 
     .btn-sm {
@@ -169,7 +192,7 @@
 
     .input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
     }
 
     .input-err { border-color: var(--error); background: #fef2f2; }
@@ -186,7 +209,7 @@
     }
 
     .mini-box {
-      background: var(--bg);
+      background: #faf5ff;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       padding: 12px;
@@ -215,14 +238,14 @@
     .progress-track {
       width: 100%;
       height: 10px;
-      background: #e2e8f0;
+      background: #ede9fe;
       border-radius: 999px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      background: linear-gradient(90deg, #a855f7, #ec4899, #7c3aed);
       border-radius: 999px;
       transition: width 0.25s ease;
     }
@@ -250,7 +273,7 @@
     }
 
     .tab.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
       border-color: var(--primary);
       color: #ffffff;
     }
@@ -292,12 +315,12 @@
       font-size: 14px;
       text-transform: uppercase;
       flex-shrink: 0;
-      background: #e2e8f0;
-      color: var(--text);
+      background: #f3e8ff;
+      color: var(--primary);
     }
 
     .option-btn.selected .opt-letter {
-      background: var(--primary);
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
       color: #ffffff;
     }
 
@@ -752,19 +775,20 @@
 
       return `
         <div class="stack fade-in">
-          <div class="card text-center stack">
-            <div><span class="badge">📚 Bahasa Indonesia · Kelas 6 SD</span></div>
+          <div class="card card-floral text-center stack">
+            <div class="floral-ribbon">🌸 ✿ 🌷 ✿ 🌸</div>
+            <div><span class="badge">🌸 Bahasa Indonesia · Kelas 6 SD</span></div>
             <h1>Ujian Online Bahasa Indonesia</h1>
             <p class="muted text-sm">
               Kerjakan seluruh soal dengan teliti. Setelah selesai, jawabanmu akan langsung terkirim otomatis ke Ibu Guru.
             </p>
             <div class="grid-2" style="text-align:left; margin-top:4px;">
               <div class="mini-box">
-                <div style="font-weight:800; font-size:14px;">🎯 Bagian A</div>
+                <div style="font-weight:800; font-size:14px;">🌷 Bagian A</div>
                 <div class="muted text-xs">15 Soal Pilihan Ganda</div>
               </div>
               <div class="mini-box">
-                <div style="font-weight:800; font-size:14px;">✏️ Bagian B</div>
+                <div style="font-weight:800; font-size:14px;">🌸 Bagian B</div>
                 <div class="muted text-xs">10 Soal Isian Singkat</div>
               </div>
             </div>
@@ -925,7 +949,7 @@
           ${mapHtml}
 
           <!-- Question Card -->
-          <div class="card fade-in">
+          <div class="card card-floral fade-in">
             <div class="row-between" style="margin-bottom:10px;">
               <span class="badge">${sec.icon} ${sec.title}</span>
               <span class="badge badge-neutral">No. ${q.number}</span>
@@ -991,8 +1015,9 @@
 
       return `
         <div class="stack fade-in">
-          <div class="card text-center stack">
-            <div style="font-size:44px; line-height:1;">🎉</div>
+          <div class="card card-floral text-center stack">
+            <div class="floral-ribbon">🌸 ✿ 🌷 ✿ 🌸</div>
+            <div style="font-size:44px; line-height:1;">💐</div>
             <h1>Ujian Selesai!</h1>
             <p class="text-sm muted">
               Terima kasih, <strong>${escapeHtml(state.studentName)}</strong> (<strong>Kelas ${escapeHtml(state.studentClass)}</strong>).<br />
