@@ -613,9 +613,9 @@
       B: { title: 'Bagian B · Isian Singkat', icon: '✏️' }
     };
 
-    const STORAGE_KEY = 'ujian_bindo_k6_v4';
-    // Opsional: isi nomor WA tujuan format 628xxx (kosong = siswa pilih kontak WA sendiri)
-    const TEACHER_WA_NUMBER = '';
+    const STORAGE_KEY = 'ujian_bindo_k6_v5';
+    // URL Web App Google Apps Script untuk menyimpan nilai otomatis ke Google Sheet:
+    const GOOGLE_SHEET_WEBHOOK_URL = '';
 
     let state = {
       screen: 'welcome',
@@ -625,7 +625,8 @@
       currentIndex: 0,
       answers: {},
       showMap: false,
-      showFinishModal: false
+      showFinishModal: false,
+      submitStatus: 'idle' // 'idle' | 'sending' | 'sent' | 'error' | 'unconfigured'
     };
 
     function loadState() {
@@ -708,19 +709,40 @@
       return wrongList.length ? wrongList.join(', ') : 'Tidak ada (Semua benar!)';
     }
 
-    function buildWhatsAppUrl() {
+    async function submitToGoogleSheet() {
+      if (!GOOGLE_SHEET_WEBHOOK_URL) {
+        state.submitStatus = 'unconfigured';
+        render();
+        return;
+      }
+      state.submitStatus = 'sending';
+      render();
+
       const s = computeScores();
-      const nama = state.studentName || 'Siswa Kelas 6';
-      const kelas = state.studentClass || '-';
-      let msg = `*HASIL UJIAN BAHASA INDONESIA*\n`;
-      msg += `Nama  : ${nama}\n`;
-      msg += `Kelas : ${kelas}\n\n`;
-      msg += `• Bagian A (Pilihan Ganda): ${s.mcqCorrect}/${s.mcqTotal} benar\n`;
-      msg += `• Bagian B (Isian Singkat): ${s.fillCorrect}/${s.fillTotal} benar\n`;
-      msg += `• *Nilai Akhir: ${s.score} / 100*\n`;
-      msg += `• Detail Salah: ${buildWrongDetail()}`;
-      const base = TEACHER_WA_NUMBER ? `https://wa.me/${TEACHER_WA_NUMBER}` : 'https://wa.me/';
-      return base + '?text=' + encodeURIComponent(msg);
+      const payload = {
+        waktu: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+        nama: state.studentName || 'Tanpa Nama',
+        kelas: state.studentClass || '-',
+        benarA: s.mcqCorrect,
+        benarB: s.fillCorrect,
+        nilaiAkhir: s.score,
+        detailSalah: buildWrongDetail()
+      };
+
+      try {
+        await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        state.submitStatus = 'sent';
+        saveState();
+        render();
+      } catch (err) {
+        state.submitStatus = 'error';
+        render();
+      }
     }
 
     // ---------------- RENDER: WELCOME ----------------
@@ -734,7 +756,7 @@
             <div><span class="badge">📚 Bahasa Indonesia · Kelas 6 SD</span></div>
             <h1>Ujian Online Bahasa Indonesia</h1>
             <p class="muted text-sm">
-              Kerjakan seluruh soal dengan teliti. Setelah selesai, kirim hasil ujianmu ke WhatsApp Ibu Guru.
+              Kerjakan seluruh soal dengan teliti. Setelah selesai, jawabanmu akan langsung terkirim otomatis ke Ibu Guru.
             </p>
             <div class="grid-2" style="text-align:left; margin-top:4px;">
               <div class="mini-box">
@@ -948,28 +970,35 @@
       `;
     }
 
-    // ---------------- RENDER: FINISH SCREEN (LOCKED, NO RETAKE / NO EDIT / NO PEMBAHASAN) ----------------
+    // ---------------- RENDER: FINISH SCREEN (LOCKED, GOOGLE SHEET ONLY) ----------------
     function renderResults() {
       const answeredCount = countAnswered();
+      let statusHtml = '';
+      if (state.submitStatus === 'sending') {
+        statusHtml = `<div class="mini-box text-sm" style="font-weight:700; color:var(--primary);">⏳ Sedang mengirim jawaban ke Ibu Guru...</div>`;
+      } else if (state.submitStatus === 'sent') {
+        statusHtml = `<div class="box-ok text-sm" style="font-weight:700;">✅ Jawabanmu berhasil terkirim otomatis ke Ibu Guru! Kamu boleh menutup halaman ini sekarang.</div>`;
+      } else if (state.submitStatus === 'error') {
+        statusHtml = `
+          <div class="box-err stack" style="gap:10px;">
+            <div class="text-sm" style="font-weight:700;">⚠️ Gagal mengirim jawaban (periksa koneksi internetmu).</div>
+            <button type="button" onclick="submitToGoogleSheet()" class="btn btn-primary btn-block">Coba Kirim Lagi 🔄</button>
+          </div>
+        `;
+      } else {
+        statusHtml = `<div class="box-warn text-sm">⏳ Menunggu koneksi ke Google Sheet Ibu Guru diaktifkan.</div>`;
+      }
+
       return `
         <div class="stack fade-in">
           <div class="card text-center stack">
             <div style="font-size:44px; line-height:1;">🎉</div>
             <h1>Ujian Selesai!</h1>
             <p class="text-sm muted">
-              Terima kasih, <strong>${escapeHtml(state.studentName)}</strong> (<strong>Kelas ${escapeHtml(state.studentClass)}</strong>).
+              Terima kasih, <strong>${escapeHtml(state.studentName)}</strong> (<strong>Kelas ${escapeHtml(state.studentClass)}</strong>).<br />
+              Kamu telah menjawab <strong>${answeredCount} dari ${QUESTIONS.length} soal</strong> dan jawabanmu sudah dikunci.
             </p>
-
-            <div class="box-ok text-sm">
-              Kamu telah menjawab <strong>${answeredCount} dari ${QUESTIONS.length} soal</strong> dan jawabanmu sudah dikunci.<br />
-              Silakan klik tombol hijau di bawah ini untuk mengirim hasil ujianmu ke WhatsApp Ibu Guru!
-            </div>
-
-            <div class="stack" style="gap:10px; margin-top:4px;">
-              <a href="${buildWhatsAppUrl()}" target="_blank" rel="noopener" class="btn btn-wa btn-block">
-                📲 Kirim Hasil ke WhatsApp Ibu Guru
-              </a>
-            </div>
+            ${statusHtml}
           </div>
         </div>
       `;
@@ -1040,6 +1069,7 @@
       state.screen = 'results';
       saveState(); render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      submitToGoogleSheet();
     }
 
     function render() {
