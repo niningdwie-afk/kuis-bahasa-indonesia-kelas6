@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>Kuis Bahasa Indonesia Kelas 6</title>
+  <title>Ujian Bahasa Indonesia Kelas 6</title>
   <style>
     :root {
       --bg: #f0f7ff;
@@ -91,16 +91,6 @@
       color: var(--muted);
     }
 
-    .badge-ok {
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .badge-err {
-      background: var(--error-soft);
-      color: var(--error);
-    }
-
     h1 {
       margin: 0;
       font-size: 24px;
@@ -109,34 +99,12 @@
       color: var(--text);
     }
 
-    h2 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text);
-    }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .text-sm { font-size: 14px; }
+    .text-xs { font-size: 13px; }
+    .text-center { text-align: center; }
 
-    p {
-      margin: 0;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .text-sm {
-      font-size: 14px;
-    }
-
-    .text-xs {
-      font-size: 13px;
-    }
-
-    .text-center {
-      text-align: center;
-    }
-
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -156,24 +124,15 @@
       text-decoration: none;
     }
 
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
     }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
 
     .btn-success {
       background: var(--success);
@@ -194,12 +153,9 @@
       border-radius: 10px;
     }
 
-    .btn-block {
-      width: 100%;
-    }
+    .btn-block { width: 100%; }
 
-    /* Inputs (16px prevents iOS auto-zoom) */
-    .input, .textarea {
+    .input {
       width: 100%;
       font-family: inherit;
       font-size: 16px;
@@ -211,25 +167,12 @@
       outline: none;
     }
 
-    .input:focus, .textarea:focus {
+    .input:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
-    .input-ok { border-color: var(--success); background: #f0fdf4; }
     .input-err { border-color: var(--error); background: #fef2f2; }
-
-    .textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    /* Summary Grid */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
 
     .grid-2 {
       display: grid;
@@ -238,15 +181,8 @@
     }
 
     @media (max-width: 520px) {
-      .grid-3, .grid-2 {
-        grid-template-columns: 1fr;
-      }
-      .card {
-        padding: 15px;
-      }
-      h1 {
-        font-size: 21px;
-      }
+      .card { padding: 15px; }
+      h1 { font-size: 21px; }
     }
 
     .mini-box {
@@ -256,9 +192,8 @@
       padding: 12px;
     }
 
-    /* Mode Selector */
     .mode-card {
-      text-align: left;
+      text-align: center;
       width: 100%;
       background: #ffffff;
       border: 2px solid var(--border);
@@ -267,14 +202,16 @@
       cursor: pointer;
       font-family: inherit;
       color: var(--text);
+      font-weight: 800;
+      font-size: 16px;
     }
 
     .mode-card.active {
       border-color: var(--primary);
       background: var(--primary-soft);
+      color: var(--primary);
     }
 
-    /* Progress Bar */
     .progress-track {
       width: 100%;
       height: 10px;
@@ -290,7 +227,6 @@
       transition: width 0.25s ease;
     }
 
-    /* Tabs */
     .tabs {
       display: flex;
       gap: 8px;
@@ -300,16 +236,17 @@
     }
 
     .tab {
-      flex-shrink: 0;
+      flex: 1;
       border: 1.5px solid var(--border-strong);
       background: #ffffff;
       color: var(--muted);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 8px 12px;
       border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .tab.active {
@@ -318,7 +255,6 @@
       color: #ffffff;
     }
 
-    /* MCQ Options */
     .option-btn {
       width: 100%;
       text-align: left;
@@ -338,27 +274,11 @@
       transition: transform 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
     }
 
-    .option-btn:active:not(:disabled) {
-      transform: scale(0.99);
-    }
+    .option-btn:active { transform: scale(0.99); }
 
     .option-btn.selected {
       border-color: var(--primary);
       background: var(--primary-soft);
-    }
-
-    .option-btn.correct {
-      border-color: var(--success);
-      background: var(--success-soft);
-    }
-
-    .option-btn.wrong {
-      border-color: var(--error);
-      background: var(--error-soft);
-    }
-
-    .option-btn.dimmed {
-      opacity: 0.55;
     }
 
     .opt-letter {
@@ -381,70 +301,28 @@
       color: #ffffff;
     }
 
-    .option-btn.correct .opt-letter {
-      background: var(--success);
-      color: #ffffff;
-    }
-
-    .option-btn.wrong .opt-letter {
-      background: var(--error);
-      color: #ffffff;
-    }
-
-    /* Alert / Feedback Boxes */
-    .box-info {
-      background: var(--primary-soft);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-
     .box-warn {
       background: var(--warning-soft);
       border: 1.5px solid #fcd34d;
       border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .box-ok {
-      background: var(--success-soft);
-      border: 1.5px solid #86efac;
-      border-radius: 12px;
-      padding: 12px 14px;
+      padding: 14px;
     }
 
     .box-err {
       background: var(--error-soft);
       border: 1.5px solid #fca5a5;
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 10px 12px;
+      color: var(--error);
     }
 
-    /* Word Bank Chips */
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .box-ok {
+      background: var(--success-soft);
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 14px;
     }
 
-    .chip {
-      border: 1.5px solid var(--border-strong);
-      background: #ffffff;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .chip:active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
-
-    /* Question Map Grid */
     .map-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -483,20 +361,9 @@
       color: var(--text);
     }
 
-    .pre-line {
-      white-space: pre-line;
-    }
-
     .divider {
       height: 1px;
       background: var(--border);
-      margin: 4px 0;
-    }
-
-    .score-num {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.1;
       margin: 4px 0;
     }
 
@@ -513,12 +380,6 @@
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media print {
-      .no-print { display: none !important; }
-      body { background: #ffffff; }
-      .card { box-shadow: none; }
     }
   </style>
 </head>
@@ -537,8 +398,7 @@
           { key: 'c', text: 'Ensiklopedia' },
           { key: 'd', text: 'Laporan ilmiah' }
         ],
-        answer: 'b',
-        explanation: 'Cerita bergambar (cergam) adalah karya fiksi yang memadukan teks cerita dan gambar/ilustrasi yang saling melengkapi.'
+        answer: 'b'
       },
       {
         id: 'A2', section: 'A', number: 2, type: 'mcq',
@@ -549,8 +409,7 @@
           { key: 'c', text: 'Menggunakan bahasa ilmiah yang rumit' },
           { key: 'd', text: 'Ditulis tanpa paragraf' }
         ],
-        answer: 'b',
-        explanation: 'Dalam cerita bergambar, gambar bukan sekadar hiasan, melainkan ikut menceritakan alur dan membantu pembaca membayangkan cerita.'
+        answer: 'b'
       },
       {
         id: 'A3', section: 'A', number: 3, type: 'mcq',
@@ -561,8 +420,7 @@
           { key: 'c', text: 'Lisan dari mulut ke mulut' },
           { key: 'd', text: 'Rekaman video internet' }
         ],
-        answer: 'c',
-        explanation: 'Cerita rakyat berkembang sebagai tradisi lisan yang dituturkan dari mulut ke mulut secara turun-temurun.'
+        answer: 'c'
       },
       {
         id: 'A4', section: 'A', number: 4, type: 'mcq',
@@ -573,8 +431,7 @@
           { key: 'c', text: 'Ditulis oleh para ilmuwan zaman dahulu' },
           { key: 'd', text: 'Tokohnya selalu berupa hewan' }
         ],
-        answer: 'a',
-        explanation: 'Anonim artinya tidak diketahui siapa nama pengarang aslinya.'
+        answer: 'a'
       },
       {
         id: 'A5', section: 'A', number: 5, type: 'mcq',
@@ -585,8 +442,7 @@
           { key: 'c', text: 'Resolusi' },
           { key: 'd', text: 'Koda' }
         ],
-        answer: 'd',
-        explanation: 'Koda adalah bagian penutup cerita yang memuat pesan moral atau nasihat.'
+        answer: 'd'
       },
       {
         id: 'A6', section: 'A', number: 6, type: 'mcq',
@@ -597,8 +453,7 @@
           { key: 'c', text: 'Dongeng' },
           { key: 'd', text: 'Cerita jenaka' }
         ],
-        answer: 'b',
-        explanation: 'Legenda adalah cerita rakyat tentang asal-usul terjadinya suatu tempat atau bentang alam.'
+        answer: 'b'
       },
       {
         id: 'A7', section: 'A', number: 7, type: 'mcq',
@@ -609,8 +464,7 @@
           { key: 'c', text: 'Fabel' },
           { key: 'd', text: 'Mite' }
         ],
-        answer: 'c',
-        explanation: 'Fabel adalah cerita dengan tokoh hewan yang bertingkah laku dan berbicara seperti manusia.'
+        answer: 'c'
       },
       {
         id: 'A8', section: 'A', number: 8, type: 'mcq',
@@ -621,8 +475,7 @@
           { key: 'c', text: 'Latar' },
           { key: 'd', text: 'Tokoh' }
         ],
-        answer: 'b',
-        explanation: 'Tema adalah gagasan pokok atau ide utama yang mendasari keseluruhan cerita.'
+        answer: 'b'
       },
       {
         id: 'A9', section: 'A', number: 9, type: 'mcq',
@@ -633,8 +486,7 @@
           { key: 'c', text: 'Campuran' },
           { key: 'd', text: 'Bolak-balik' }
         ],
-        answer: 'a',
-        explanation: 'Alur maju menceritakan peristiwa secara kronologis dari awal sampai akhir.'
+        answer: 'a'
       },
       {
         id: 'A10', section: 'A', number: 10, type: 'mcq',
@@ -645,8 +497,7 @@
           { key: 'c', text: 'Sudut pandang' },
           { key: 'd', text: 'Amanat' }
         ],
-        answer: 'a',
-        explanation: 'Latar (setting) meliputi tempat, waktu, dan suasana terjadinya peristiwa dalam cerita.'
+        answer: 'a'
       },
       {
         id: 'A11', section: 'A', number: 11, type: 'mcq',
@@ -657,8 +508,7 @@
           { key: 'c', text: 'Nilai mistis' },
           { key: 'd', text: 'Nilai ekonomi' }
         ],
-        answer: 'b',
-        explanation: 'Nilai sosial berkaitan dengan hubungan antarmanusia, seperti saling menghargai, hidup rukun, dan tolong-menolong.'
+        answer: 'b'
       },
       {
         id: 'A12', section: 'A', number: 12, type: 'mcq',
@@ -669,8 +519,7 @@
           { key: 'c', text: 's, t, e' },
           { key: 'd', text: 't, r, g' }
         ],
-        answer: 'a',
-        explanation: "Pada kata 'strategi', tiga huruf konsonan yang berdampingan di awal adalah s, t, r."
+        answer: 'a'
       },
       {
         id: 'A13', section: 'A', number: 13, type: 'mcq',
@@ -681,8 +530,7 @@
           { key: 'c', text: 'bersinar atau bercahaya' },
           { key: 'd', text: 'bersemangat tinggi' }
         ],
-        answer: 'b',
-        explanation: "Menurut KBBI, 'terhempas' bermakna denotatif tercampak atau terbanting."
+        answer: 'b'
       },
       {
         id: 'A14', section: 'A', number: 14, type: 'mcq',
@@ -693,8 +541,7 @@
           { key: 'c', text: 'Makna kamus harfiah' },
           { key: 'd', text: 'Makna ilmiah' }
         ],
-        answer: 'b',
-        explanation: "Kata 'hangat' pada 'sambutan hangat' bermakna kiasan (konotatif), yaitu penuh keramahan dan kasih sayang."
+        answer: 'b'
       },
       {
         id: 'A15', section: 'A', number: 15, type: 'mcq',
@@ -705,142 +552,68 @@
           { key: 'c', text: 'Nenek itu menerima nasibnya dengan lapang dada.' },
           { key: 'd', text: 'Dedi menjadi anak emas di tempat kerjanya.' }
         ],
-        answer: 'b',
-        explanation: "Majas simile menggunakan kata pembanding seperti 'bagaikan', 'bagai', 'seperti', atau 'laksana'."
+        answer: 'b'
       },
 
       // BAGIAN B: ISIAN SINGKAT (10 Soal)
       {
         id: 'B1', section: 'B', number: 1, type: 'fill',
         prompt: 'Karena tidak diketahui nama pengarangnya secara jelas, cerita rakyat sering disebut bersifat ....',
-        accepted: ['anonim'],
-        displayAnswer: 'anonim',
-        hint: 'Dimulai huruf "a", terdiri dari 6 huruf (a _ _ _ _ m).',
-        explanation: 'Cerita rakyat bersifat anonim karena tidak diketahui nama pengarang aslinya.'
+        accepted: ['anonim']
       },
       {
         id: 'B2', section: 'B', number: 2, type: 'fill',
         prompt: 'Bagian struktur cerita rakyat yang berisi perkenalan tokoh, waktu, dan latar tempat terjadinya cerita adalah ....',
-        accepted: ['orientasi'],
-        displayAnswer: 'orientasi',
-        hint: 'Bagian pembuka cerita (o _ _ _ _ _ _ _ i).',
-        explanation: 'Orientasi adalah bagian awal yang memperkenalkan tokoh, latar waktu, dan latar tempat.'
+        accepted: ['orientasi']
       },
       {
         id: 'B3', section: 'B', number: 3, type: 'fill',
         prompt: 'Cerita rakyat yang bertujuan menghibur karena memuat kelucuan atau humor (seperti kisah Si Kabayan) disebut ....',
-        accepted: ['cerita jenaka', 'jenaka'],
-        displayAnswer: 'cerita jenaka',
-        hint: 'Terdiri dari 2 kata: "cerita j _ _ _ _ a".',
-        explanation: 'Cerita jenaka adalah cerita rakyat yang berisi kisah lucu atau menghibur.'
+        accepted: ['cerita jenaka', 'jenaka']
       },
       {
         id: 'B4', section: 'B', number: 4, type: 'fill',
         prompt: 'Keterangan dalam cerita yang menggambarkan perasaan gembira, sedih, mencekam, atau tegang termasuk dalam latar ....',
-        accepted: ['suasana', 'latar suasana'],
-        displayAnswer: 'suasana',
-        hint: 'Selain latar tempat dan waktu, ada latar s _ _ _ _ _ a.',
-        explanation: 'Latar suasana menggambarkan perasaan atau kondisi emosi dalam cerita.'
+        accepted: ['suasana', 'latar suasana']
       },
       {
         id: 'B5', section: 'B', number: 5, type: 'fill',
         prompt: 'Nilai dalam cerita rakyat yang berkaitan dengan kepatuhan menjalankan ajaran ketuhanan dan keimanan disebut nilai ....',
-        accepted: ['agama', 'religi', 'religius', 'keagamaan', 'nilai agama', 'nilai religi', 'nilai religius'],
-        displayAnswer: 'agama / religius',
-        hint: 'Berkaitan dengan Tuhan dan ibadah (a _ _ _ a atau r _ _ _ _ _ _ s).',
-        explanation: 'Nilai agama (religius) berkaitan dengan keimanan dan ajaran ketuhanan.'
+        accepted: ['agama', 'religi', 'religius', 'keagamaan', 'nilai agama', 'nilai religi', 'nilai religius']
       },
       {
         id: 'B6', section: 'B', number: 6, type: 'fill',
         prompt: "Kata 'struktur' dan 'skrip' memiliki pola gabungan konsonan rangkap sebanyak .... huruf berdampingan.",
-        accepted: ['3', 'tiga', '3 huruf', 'tiga huruf'],
-        displayAnswer: '3 (tiga)',
-        hint: 'Hitung jumlah huruf mati berurutan di awal "str-uktur" dan "skr-ip".',
-        explanation: 'Pada "struktur" (s-t-r) dan "skrip" (s-k-r) terdapat 3 huruf konsonan berdampingan.'
+        accepted: ['3', 'tiga', '3 huruf', 'tiga huruf']
       },
       {
         id: 'B7', section: 'B', number: 7, type: 'fill',
         prompt: "Arti kata 'meliuk' menurut Kamus Besar Bahasa Indonesia (KBBI) adalah ....",
-        accepted: ['berkeluk ke sisi', 'berkeluk', 'melengkung ke sisi', 'berkeluk ke samping', 'melengkung', 'berlekuk ke sisi'],
-        displayAnswer: 'berkeluk ke sisi',
-        hint: 'Seperti gerakan penari atau pohon tertiup angin: "berkeluk ke ...."',
-        explanation: "Menurut KBBI, 'meliuk' artinya berkeluk ke sisi."
+        accepted: ['berkeluk ke sisi', 'berkeluk', 'melengkung ke sisi', 'berkeluk ke samping', 'melengkung', 'berlekuk ke sisi']
       },
       {
         id: 'B8', section: 'B', number: 8, type: 'fill',
         prompt: 'Makna kata yang berupa kiasan dan bukan arti kata yang sesungguhnya disebut makna ....',
-        accepted: ['konotatif', 'konotasi', 'kiasan', 'makna konotatif', 'makna konotasi'],
-        displayAnswer: 'konotatif',
-        hint: 'Lawan dari makna denotatif (k _ _ _ _ _ _ _ f).',
-        explanation: 'Makna konotatif adalah makna kiasan atau bukan arti sebenarnya.'
+        accepted: ['konotatif', 'konotasi', 'kiasan', 'makna konotatif', 'makna konotasi']
       },
       {
         id: 'B9', section: 'B', number: 9, type: 'fill',
         prompt: 'Gaya bahasa kiasan yang membandingkan 2 hal secara langsung tanpa memakai kata penghubung disebut majas ....',
-        accepted: ['metafora', 'majas metafora'],
-        displayAnswer: 'metafora',
-        hint: 'Dimulai huruf "m" (m _ _ _ _ _ _ a).',
-        explanation: 'Majas metafora membandingkan dua hal secara langsung tanpa kata penghubung.'
+        accepted: ['metafora', 'majas metafora']
       },
       {
         id: 'B10', section: 'B', number: 10, type: 'fill',
         prompt: "Kata 'buah tangan' yang memiliki arti 'oleh-oleh' termasuk contoh dari ....",
-        accepted: ['ungkapan', 'idiom', 'konotatif', 'makna konotatif', 'makna konotasi', 'konotasi', 'kata kiasan', 'kiasan'],
-        displayAnswer: 'ungkapan (idiom)',
-        hint: 'Gabungan kata yang memiliki arti baru (u _ _ _ _ _ _ n atau i _ _ _ m).',
-        explanation: "'Buah tangan' yang berarti 'oleh-oleh' adalah contoh ungkapan atau idiom."
-      },
-
-      // BAGIAN C: URAIAN (5 Soal)
-      {
-        id: 'C1', section: 'C', number: 1, type: 'essay',
-        prompt: 'Sebutkan 7 unsur intrinsik yang membangun sebuah cerita rakyat!',
-        placeholder: 'Tuliskan 7 unsur intrinsik cerita di sini:\n1. ...\n2. ...\n3. ...',
-        tip: 'Pastikan kamu menyebutkan 7 unsur ya!',
-        sampleAnswer: '1. Tema\n2. Tokoh dan penokohan\n3. Alur (plot)\n4. Latar (setting)\n5. Sudut pandang\n6. Gaya bahasa\n7. Amanat'
-      },
-      {
-        id: 'C2', section: 'C', number: 2, type: 'essay',
-        prompt: 'Sebutkan 4 jenis nilai yang terkandung di dalam cerita rakyat!',
-        placeholder: 'Tuliskan 4 jenis nilai di sini...',
-        tip: 'Ingat nilai yang berkaitan dengan Tuhan, sesama, adat/kebiasaan, dan budi pekerti.',
-        sampleAnswer: '1. Nilai agama / religius\n2. Nilai sosial\n3. Nilai budaya\n4. Nilai moral (bisa juga nilai pendidikan)'
-      },
-      {
-        id: 'C3', section: 'C', number: 3, type: 'essay',
-        prompt: 'Tulislah 4 kata yang memiliki pola konsonan rangkap tiga huruf!',
-        placeholder: 'Contoh: strategi, ... (tulis 4 kata)',
-        tip: 'Cari kata yang memiliki 3 huruf mati berurutan seperti str-, skr-, kstr-, atau nstr-.',
-        sampleAnswer: 'Contoh jawaban (pilih 4): strategi, struktur, skrip, skripsi, strata, ekstra, instrumen, abstrak, kompleks.'
-      },
-      {
-        id: 'C4', section: 'C', number: 4, type: 'essay',
-        prompt: 'Jelaskan apa makna denotatif dan makna konotatif!',
-        placeholder: 'Makna denotatif adalah ...\nMakna konotatif adalah ...',
-        tip: 'Jelaskan keduanya dengan bahasamu sendiri yang jelas.',
-        sampleAnswer: '• Makna denotatif adalah makna kata yang sebenarnya/lugas sesuai kamus.\n• Makna konotatif adalah makna kiasan atau bukan arti yang sesungguhnya.'
-      },
-      {
-        id: 'C5', section: 'C', number: 5, type: 'essay',
-        prompt: 'Jelaskan apa yang dimaksud dengan majas metafora! Buatlah 2 contoh kalimat yang memuat majas metafora!',
-        placeholder: 'Majas metafora adalah ...\n\nContoh kalimat:\n1. ...\n2. ...',
-        tip: 'Jangan lupa ada 2 hal: penjelasan majas metafora + 2 contoh kalimat!',
-        sampleAnswer: 'Majas metafora adalah gaya bahasa yang membandingkan dua hal secara langsung tanpa kata penghubung.\n\nContoh kalimat:\n1. Buku adalah jendela dunia.\n2. Raja siang mulai menyinari bumi.'
+        accepted: ['ungkapan', 'idiom', 'konotatif', 'makna konotatif', 'makna konotasi', 'konotasi', 'kata kiasan', 'kiasan']
       }
-    ];
-
-    const WORD_BANK_B = [
-      '3', 'agama', 'anonim', 'berkeluk ke sisi', 'cerita jenaka',
-      'konotatif', 'metafora', 'orientasi', 'suasana', 'ungkapan'
     ];
 
     const SECTION_INFO = {
       A: { title: 'Bagian A · Pilihan Ganda', icon: '🎯' },
-      B: { title: 'Bagian B · Isian Singkat', icon: '✏️' },
-      C: { title: 'Bagian C · Uraian', icon: '📝' }
+      B: { title: 'Bagian B · Isian Singkat', icon: '✏️' }
     };
 
-    const STORAGE_KEY = 'kuis_bindo_k6_hp_v3';
+    const STORAGE_KEY = 'ujian_bindo_k6_v4';
     // Opsional: isi nomor WA tujuan format 628xxx (kosong = siswa pilih kontak WA sendiri)
     const TEACHER_WA_NUMBER = '';
 
@@ -849,16 +622,10 @@
       studentName: '',
       studentClass: '',
       formError: '',
-      mode: 'exam',
       currentIndex: 0,
       answers: {},
-      checkedPractice: {},
-      hintsShown: {},
-      showWordBank: false,
       showMap: false,
-      showFinishModal: false,
-      essayRatings: {},
-      reviewFilter: 'all'
+      showFinishModal: false
     };
 
     function loadState() {
@@ -909,7 +676,6 @@
     function computeScores() {
       const mcqQs = QUESTIONS.filter(q => q.type === 'mcq');
       const fillQs = QUESTIONS.filter(q => q.type === 'fill');
-      const essayQs = QUESTIONS.filter(q => q.type === 'essay');
 
       let mcqCorrect = 0;
       mcqQs.forEach(q => { if (state.answers[q.id] === q.answer) mcqCorrect++; });
@@ -917,25 +683,14 @@
       let fillCorrect = 0;
       fillQs.forEach(q => { if (isFillCorrect(q, state.answers[q.id])) fillCorrect++; });
 
-      let essayPoints = 0;
-      let essayRatedCount = 0;
-      essayQs.forEach(q => {
-        const r = state.essayRatings[q.id];
-        if (r === 'full') { essayPoints += 1; essayRatedCount++; }
-        else if (r === 'partial') { essayPoints += 0.5; essayRatedCount++; }
-        else if (r === 'review') { essayRatedCount++; }
-      });
-
-      const autoTotal = mcqQs.length + fillQs.length;
-      const autoCorrect = mcqCorrect + fillCorrect;
-      const autoPercent = Math.round((autoCorrect / autoTotal) * 100);
-      const totalCombined = mcqCorrect * 2 + fillCorrect * 3 + Math.round(essayPoints * 8);
+      const total = mcqQs.length + fillQs.length; // 25
+      const totalCorrect = mcqCorrect + fillCorrect;
+      const score = Math.round((totalCorrect / total) * 100);
 
       return {
         mcqCorrect, mcqTotal: mcqQs.length,
         fillCorrect, fillTotal: fillQs.length,
-        autoCorrect, autoTotal, autoPercent,
-        essayRatedCount, totalCombined
+        totalCorrect, total, score
       };
     }
 
@@ -957,19 +712,13 @@
       const s = computeScores();
       const nama = state.studentName || 'Siswa Kelas 6';
       const kelas = state.studentClass || '-';
-      let msg = `*HASIL KUIS BAHASA INDONESIA*\n`;
-      msg += `Nama : ${nama}\n`;
+      let msg = `*HASIL UJIAN BAHASA INDONESIA*\n`;
+      msg += `Nama  : ${nama}\n`;
       msg += `Kelas : ${kelas}\n\n`;
-      msg += `*Skor Otomatis:*\n`;
       msg += `• Bagian A (Pilihan Ganda): ${s.mcqCorrect}/${s.mcqTotal} benar\n`;
       msg += `• Bagian B (Isian Singkat): ${s.fillCorrect}/${s.fillTotal} benar\n`;
-      msg += `• Nilai A+B: ${s.autoPercent}/100\n`;
-      msg += `• Detail Salah A & B: ${buildWrongDetail()}\n\n`;
-      msg += `*Jawaban Bagian C (Uraian):*\n`;
-      QUESTIONS.filter(q => q.type === 'essay').forEach(q => {
-        const ans = (state.answers[q.id] || '-').trim();
-        msg += `${q.number}. ${ans}\n`;
-      });
+      msg += `• *Nilai Akhir: ${s.score} / 100*\n`;
+      msg += `• Detail Salah: ${buildWrongDetail()}`;
       const base = TEACHER_WA_NUMBER ? `https://wa.me/${TEACHER_WA_NUMBER}` : 'https://wa.me/';
       return base + '?text=' + encodeURIComponent(msg);
     }
@@ -983,22 +732,18 @@
         <div class="stack fade-in">
           <div class="card text-center stack">
             <div><span class="badge">📚 Bahasa Indonesia · Kelas 6 SD</span></div>
-            <h1>Kuis Seru Bahasa Indonesia!</h1>
+            <h1>Ujian Online Bahasa Indonesia</h1>
             <p class="muted text-sm">
-              Yuk kerjakan 30 soal tentang <strong>Cerita Bergambar</strong>, <strong>Cerita Rakyat</strong>, <strong>Makna Kata</strong>, dan <strong>Majas</strong> langsung dari HP!
+              Kerjakan seluruh soal dengan teliti. Setelah selesai, kirim hasil ujianmu ke WhatsApp Ibu Guru.
             </p>
-            <div class="grid-3" style="text-align:left; margin-top:4px;">
+            <div class="grid-2" style="text-align:left; margin-top:4px;">
               <div class="mini-box">
                 <div style="font-weight:800; font-size:14px;">🎯 Bagian A</div>
-                <div class="muted text-xs">15 Pilihan Ganda</div>
+                <div class="muted text-xs">15 Soal Pilihan Ganda</div>
               </div>
               <div class="mini-box">
                 <div style="font-weight:800; font-size:14px;">✏️ Bagian B</div>
-                <div class="muted text-xs">10 Isian Singkat</div>
-              </div>
-              <div class="mini-box">
-                <div style="font-weight:800; font-size:14px;">📝 Bagian C</div>
-                <div class="muted text-xs">5 Soal Uraian</div>
+                <div class="muted text-xs">10 Soal Isian Singkat</div>
               </div>
             </div>
           </div>
@@ -1026,16 +771,14 @@
                 <button
                   type="button"
                   onclick="selectClass('6A')"
-                  class="mode-card text-center ${state.studentClass === '6A' ? 'active' : ''}"
-                  style="padding:14px; font-weight:800; font-size:16px;"
+                  class="mode-card ${state.studentClass === '6A' ? 'active' : ''}"
                 >
                   🏫 Kelas 6A ${state.studentClass === '6A' ? '✓' : ''}
                 </button>
                 <button
                   type="button"
                   onclick="selectClass('6B')"
-                  class="mode-card text-center ${state.studentClass === '6B' ? 'active' : ''}"
-                  style="padding:14px; font-weight:800; font-size:16px;"
+                  class="mode-card ${state.studentClass === '6B' ? 'active' : ''}"
                 >
                   🏫 Kelas 6B ${state.studentClass === '6B' ? '✓' : ''}
                 </button>
@@ -1044,29 +787,9 @@
 
             ${state.formError ? `<div class="box-err text-xs" style="font-weight:700;">⚠️ ${escapeHtml(state.formError)}</div>` : ''}
 
-            <div class="stack" style="gap:8px;">
-              <div style="font-weight:700; font-size:14px;">Pilih cara mengerjakan:</div>
-              <div class="grid-2">
-                <button type="button" onclick="setMode('practice')" class="mode-card ${state.mode === 'practice' ? 'active' : ''}">
-                  <div class="row-between" style="margin-bottom:4px;">
-                    <strong style="font-size:14px;">🌟 Mode Latihan</strong>
-                    ${state.mode === 'practice' ? '<span style="font-size:12px; font-weight:800; color:var(--primary);">Dipilih ✓</span>' : ''}
-                  </div>
-                  <div class="muted text-xs">Langsung tahu benar/salah + penjelasan di tiap soal.</div>
-                </button>
-                <button type="button" onclick="setMode('exam')" class="mode-card ${state.mode === 'exam' ? 'active' : ''}">
-                  <div class="row-between" style="margin-bottom:4px;">
-                    <strong style="font-size:14px;">🏆 Mode Tantangan</strong>
-                    ${state.mode === 'exam' ? '<span style="font-size:12px; font-weight:800; color:var(--primary);">Dipilih ✓</span>' : ''}
-                  </div>
-                  <div class="muted text-xs">Kerjakan semua dulu, lihat nilai & pembahasan di akhir.</div>
-                </button>
-              </div>
-            </div>
-
             <div class="stack" style="gap:8px; margin-top:4px;">
               <button type="button" onclick="startQuiz()" class="btn btn-primary btn-block">
-                ${hasProgress ? `Lanjutkan Mengerjakan (${answeredCount}/30) 🚀` : 'Mulai Mengerjakan Sekarang! 🚀'}
+                ${hasProgress ? `Lanjutkan Ujian (${answeredCount}/${QUESTIONS.length}) 🚀` : 'Mulai Ujian Sekarang 🚀'}
               </button>
               ${hasProgress ? `
                 <button type="button" onclick="resetQuiz()" class="btn btn-block">
@@ -1079,17 +802,16 @@
       `;
     }
 
-    // ---------------- RENDER: QUIZ ----------------
+    // ---------------- RENDER: QUIZ (MODE UJIAN) ----------------
     function renderQuiz() {
       const q = QUESTIONS[state.currentIndex];
       const sec = SECTION_INFO[q.section];
       const answeredCount = countAnswered();
       const progressPct = Math.round((answeredCount / QUESTIONS.length) * 100);
       const currentVal = state.answers[q.id] || '';
-      const isChecked = state.mode === 'practice' && !!state.checkedPractice[q.id];
 
-      const sectionStarts = { A: 0, B: 15, C: 25 };
-      const sectionTabs = ['A', 'B', 'C'].map(s => {
+      const sectionStarts = { A: 0, B: 15 };
+      const sectionTabs = ['A', 'B'].map(s => {
         const secQs = QUESTIONS.filter(x => x.section === s);
         const secDone = secQs.filter(isAnswered).length;
         return `
@@ -1105,110 +827,27 @@
         bodyHtml = `<div class="stack" style="gap:10px; margin-top:12px;">` +
           q.options.map(opt => {
             const selected = currentVal === opt.key;
-            let cls = '';
-            let icon = '';
-            if (isChecked) {
-              if (opt.key === q.answer) { cls = 'correct'; icon = '<span style="margin-left:auto;">✅</span>'; }
-              else if (selected) { cls = 'wrong'; icon = '<span style="margin-left:auto;">❌</span>'; }
-              else { cls = 'dimmed'; }
-            } else if (selected) {
-              cls = 'selected';
-            }
             return `
-              <button type="button" onclick="selectMcq('${q.id}','${opt.key}')" ${isChecked ? 'disabled' : ''} class="option-btn ${cls}">
+              <button type="button" onclick="selectMcq('${q.id}','${opt.key}')" class="option-btn ${selected ? 'selected' : ''}">
                 <span class="opt-letter">${opt.key}</span>
                 <span>${escapeHtml(opt.text)}</span>
-                ${icon}
               </button>
             `;
           }).join('') + `</div>`;
-      } else if (q.type === 'fill') {
-        const ok = isChecked && isFillCorrect(q, currentVal);
-        const err = isChecked && !ok;
-        const hintVisible = !!state.hintsShown[q.id];
-
+      } else {
         bodyHtml = `
-          <div class="stack" style="gap:10px; margin-top:12px;">
+          <div class="stack" style="gap:8px; margin-top:12px;">
+            <label for="fillInput" class="text-xs muted" style="font-weight:700;">
+              Ketik jawaban singkatmu pada kotak di bawah ini:
+            </label>
             <input
               id="fillInput"
               type="text"
-              class="input ${ok ? 'input-ok' : err ? 'input-err' : ''}"
+              class="input"
               value="${escapeHtml(currentVal)}"
-              placeholder="Ketik jawaban singkatmu di sini..."
+              placeholder="Tulis jawabanmu di sini..."
               oninput="updateTextAnswer('${q.id}', this.value)"
             />
-            ${state.mode === 'practice' ? `
-              <button type="button" onclick="checkPracticeAnswer('${q.id}')" class="btn btn-primary btn-block">
-                Periksa Jawaban ✓
-              </button>
-            ` : ''}
-
-            <div class="row" style="flex-wrap:wrap;">
-              <button type="button" onclick="toggleHint('${q.id}')" class="btn btn-sm">
-                💡 ${hintVisible ? 'Tutup Petunjuk' : 'Butuh Petunjuk?'}
-              </button>
-              <button type="button" onclick="toggleWordBank()" class="btn btn-sm">
-                🧩 ${state.showWordBank ? 'Tutup Bank Kata' : 'Buka Bank Kata'}
-              </button>
-            </div>
-
-            ${hintVisible ? `
-              <div class="box-warn text-sm">
-                <strong>💡 Petunjuk:</strong> ${escapeHtml(q.hint)}
-              </div>
-            ` : ''}
-
-            ${state.showWordBank ? `
-              <div class="mini-box stack" style="gap:8px;">
-                <div class="muted text-xs" style="font-weight:700;">Tap kata di bawah untuk langsung mengisi jawaban:</div>
-                <div class="chip-wrap">
-                  ${WORD_BANK_B.map(w => `
-                    <button type="button" onclick="pickWordBank('${q.id}','${w.replace(/'/g, "\\'")}')" class="chip">
-                      ${escapeHtml(w)}
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      } else {
-        const showSample = state.mode === 'practice' && !!state.checkedPractice[q.id];
-        bodyHtml = `
-          <div class="stack" style="gap:10px; margin-top:12px;">
-            <div class="mini-box text-xs muted">💡 <strong>Tips:</strong> ${escapeHtml(q.tip)}</div>
-            <textarea
-              id="essayInput"
-              class="textarea"
-              placeholder="${escapeHtml(q.placeholder)}"
-              oninput="updateTextAnswer('${q.id}', this.value)"
-            >${escapeHtml(currentVal)}</textarea>
-
-            ${state.mode === 'practice' ? `
-              <button type="button" onclick="checkPracticeAnswer('${q.id}')" class="btn btn-sm">
-                ${showSample ? 'Sembunyikan Contoh Jawaban' : '👀 Lihat Contoh Jawaban'}
-              </button>
-            ` : ''}
-
-            ${showSample ? `
-              <div class="box-info stack" style="gap:4px;">
-                <div style="font-size:13px; font-weight:800; color:var(--primary);">📘 Contoh Jawaban Benar:</div>
-                <div class="text-sm pre-line">${escapeHtml(q.sampleAnswer)}</div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }
-
-      let feedbackHtml = '';
-      if (isChecked && (q.type === 'mcq' || q.type === 'fill')) {
-        const ok = q.type === 'mcq' ? (currentVal === q.answer) : isFillCorrect(q, currentVal);
-        feedbackHtml = `
-          <div class="${ok ? 'box-ok' : 'box-err'} fade-in" style="margin-top:14px;">
-            <div style="font-weight:800; font-size:14px; margin-bottom:4px;">
-              ${ok ? '🎉 Hebat! Jawabanmu Benar!' : `💪 Belum tepat! Jawaban benar: ${q.type === 'mcq' ? q.answer.toUpperCase() : q.displayAnswer}`}
-            </div>
-            <div class="text-sm">${escapeHtml(q.explanation)}</div>
           </div>
         `;
       }
@@ -1219,7 +858,7 @@
             <strong class="text-sm">🗺️ Peta Soal (Tap nomor untuk lompat)</strong>
             <button type="button" onclick="toggleMap()" class="btn btn-sm">Tutup ✕</button>
           </div>
-          ${['A', 'B', 'C'].map(s => {
+          ${['A', 'B'].map(s => {
             const items = QUESTIONS.map((item, idx) => ({ item, idx })).filter(x => x.item.section === s);
             return `
               <div class="stack" style="gap:6px;">
@@ -1245,11 +884,11 @@
           <div class="card stack" style="gap:10px; padding:14px;">
             <div class="row-between">
               <div class="row" style="gap:8px;">
-                <button type="button" onclick="goHome()" class="btn btn-sm">🏠</button>
-                <strong class="text-sm">${escapeHtml(state.studentName || 'Siswa')} ${state.studentClass ? `· ${escapeHtml(state.studentClass)}` : ''}</strong>
+                <button type="button" onclick="goHome()" class="btn btn-sm" title="Halaman Awal">🏠</button>
+                <strong class="text-sm">${escapeHtml(state.studentName || 'Siswa')} · ${escapeHtml(state.studentClass || '')}</strong>
               </div>
               <div class="row" style="gap:6px;">
-                <button type="button" onclick="toggleMap()" class="btn btn-sm">🗺️ ${answeredCount}/30</button>
+                <button type="button" onclick="toggleMap()" class="btn btn-sm">🗺️ ${answeredCount}/${QUESTIONS.length}</button>
                 <button type="button" onclick="confirmFinish()" class="btn btn-sm btn-success">Selesai ✓</button>
               </div>
             </div>
@@ -1278,16 +917,15 @@
             <div class="divider"></div>
             <div class="prompt-text" style="margin-top:12px;">${escapeHtml(q.prompt)}</div>
             ${bodyHtml}
-            ${feedbackHtml}
           </div>
 
           ${state.showFinishModal ? `
             <div class="card box-warn stack text-center fade-in">
-              <div style="font-weight:800; font-size:16px;">🤔 Yakin sudah selesai?</div>
+              <div style="font-weight:800; font-size:16px;">🤔 Yakin ingin menyelesaikan ujian?</div>
               <p class="text-sm">Masih ada <strong>${QUESTIONS.length - answeredCount} soal</strong> yang belum dijawab.</p>
               <div class="nav-bar">
                 <button type="button" onclick="closeFinishModal()" class="btn">Cek Lagi</button>
-                <button type="button" onclick="finishNow()" class="btn btn-success">Lihat Nilai 🏆</button>
+                <button type="button" onclick="finishNow()" class="btn btn-success">Ya, Selesai ✓</button>
               </div>
             </div>
           ` : ''}
@@ -1299,7 +937,7 @@
             </button>
             ${isLast ? `
               <button type="button" onclick="confirmFinish()" class="btn btn-success">
-                Selesai 🏆
+                Selesai Ujian ✓
               </button>
             ` : `
               <button type="button" onclick="nextQuestion()" class="btn btn-primary">
@@ -1311,157 +949,37 @@
       `;
     }
 
-    // ---------------- RENDER: RESULTS ----------------
+    // ---------------- RENDER: FINISH SCREEN (NO ANSWER KEY REVEALED) ----------------
     function renderResults() {
-      const s = computeScores();
-      let stars = 1, headline = 'Terus Semangat Belajar!', emoji = '🌱';
-      if (s.autoPercent >= 90) { stars = 5; headline = 'Luar Biasa Hebat!'; emoji = '🏆'; }
-      else if (s.autoPercent >= 80) { stars = 4; headline = 'Keren Sekali!'; emoji = '🌟'; }
-      else if (s.autoPercent >= 65) { stars = 3; headline = 'Bagus! Sedikit Lagi Sempurna!'; emoji = '👏'; }
-      else if (s.autoPercent >= 45) { stars = 2; headline = 'Cukup Baik, Yuk Latihan Lagi!'; emoji = '💪'; }
-
-      const starStr = '⭐'.repeat(stars) + '☆'.repeat(5 - stars);
-
-      const reviewItems = QUESTIONS.filter(q => {
-        if (state.reviewFilter === 'all') return true;
-        if (state.reviewFilter === 'essay') return q.type === 'essay';
-        if (state.reviewFilter === 'wrong') {
-          if (q.type === 'mcq') return state.answers[q.id] !== q.answer;
-          if (q.type === 'fill') return !isFillCorrect(q, state.answers[q.id]);
-          return false;
-        }
-        return true;
-      });
-
+      const answeredCount = countAnswered();
       return `
         <div class="stack fade-in">
           <div class="card text-center stack">
-            <div style="font-size:40px; line-height:1;">${emoji}</div>
-            <h1>${state.studentName ? `${headline} ${escapeHtml(state.studentName)}!` : headline}</h1>
-            <div style="font-size:22px; letter-spacing:4px;">${starStr}</div>
+            <div style="font-size:44px; line-height:1;">🎉</div>
+            <h1>Ujian Selesai!</h1>
+            <p class="text-sm muted">
+              Terima kasih, <strong>${escapeHtml(state.studentName)}</strong> (<strong>Kelas ${escapeHtml(state.studentClass)}</strong>).
+            </p>
 
-            <div class="grid-3">
-              <div class="mini-box">
-                <div class="text-xs muted" style="font-weight:700;">Bagian A (PG)</div>
-                <div class="score-num" style="color:var(--primary);">${s.mcqCorrect}/${s.mcqTotal}</div>
-                <div class="text-xs muted">benar</div>
-              </div>
-              <div class="mini-box">
-                <div class="text-xs muted" style="font-weight:700;">Bagian B (Isian)</div>
-                <div class="score-num" style="color:var(--primary);">${s.fillCorrect}/${s.fillTotal}</div>
-                <div class="text-xs muted">benar</div>
-              </div>
-              <div class="mini-box">
-                <div class="text-xs muted" style="font-weight:700;">Skor Otomatis</div>
-                <div class="score-num" style="color:var(--success);">${s.autoPercent}</div>
-                <div class="text-xs muted">dari 100</div>
-              </div>
+            <div class="box-ok text-sm">
+              Kamu telah menjawab <strong>${answeredCount} dari ${QUESTIONS.length} soal</strong>.<br />
+              Silakan klik tombol hijau di bawah ini untuk mengirim hasil ujianmu ke WhatsApp Ibu Guru!
             </div>
 
-            ${s.essayRatedCount > 0 ? `
-              <div><span class="badge">✨ Nilai Gabungan (termasuk Uraian): ${s.totalCombined} / 100</span></div>
-            ` : `
-              <p class="text-xs muted">Cek jawaban <strong>Bagian C (Uraian)</strong> dengan contoh jawaban di bawah bersama guru atau orang tua ya!</p>
-            `}
-
-            <div class="stack no-print" style="gap:8px; margin-top:4px;">
+            <div class="stack" style="gap:10px; margin-top:4px;">
               <a href="${buildWhatsAppUrl()}" target="_blank" rel="noopener" class="btn btn-wa btn-block">
                 📲 Kirim Hasil ke WhatsApp Ibu Guru
               </a>
-              <div class="nav-bar">
-                <button type="button" onclick="backToQuiz()" class="btn">✏️ Ubah Jawaban</button>
-                <button type="button" onclick="resetQuiz()" class="btn btn-primary">🔄 Ulangi Kuis</button>
-              </div>
+              <button type="button" onclick="backToQuiz()" class="btn btn-block">
+                ✏️ Kembali Cek Jawaban
+              </button>
             </div>
           </div>
-
-          <div class="row-between no-print">
-            <h2>📖 Pembahasan</h2>
-            <div class="tabs">
-              ${[
-                { id: 'all', label: 'Semua (30)' },
-                { id: 'wrong', label: 'Salah' },
-                { id: 'essay', label: 'Uraian (5)' }
-              ].map(f => `
-                <button type="button" onclick="setReviewFilter('${f.id}')" class="tab ${state.reviewFilter === f.id ? 'active' : ''}">
-                  ${f.label}
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          ${reviewItems.length === 0 ? `
-            <div class="card text-center muted text-sm">
-              🎉 Keren! Semua soal Pilihan Ganda & Isian Singkat dijawab dengan benar!
-            </div>
-          ` : reviewItems.map(q => {
-            const userVal = state.answers[q.id] || '';
-            if (q.type === 'mcq') {
-              const ok = userVal === q.answer;
-              const uOpt = q.options.find(o => o.key === userVal);
-              const rOpt = q.options.find(o => o.key === q.answer);
-              return `
-                <div class="card stack" style="gap:8px;">
-                  <div class="row-between">
-                    <span class="badge">Bagian A · No. ${q.number}</span>
-                    <span class="badge ${ok ? 'badge-ok' : 'badge-err'}">${ok ? '✅ Benar' : '❌ Belum Tepat'}</span>
-                  </div>
-                  <div class="pre-line" style="font-weight:700; font-size:15px;">${escapeHtml(q.prompt)}</div>
-                  <div class="text-sm">
-                    <div><span class="muted">Jawabanmu: </span><strong style="color:${ok ? 'var(--success)' : 'var(--error)'}">${uOpt ? `${uOpt.key.toUpperCase()}. ${escapeHtml(uOpt.text)}` : '(Belum dijawab)'}</strong></div>
-                    ${!ok ? `<div><span class="muted">Jawaban benar: </span><strong style="color:var(--success)">${rOpt.key.toUpperCase()}. ${escapeHtml(rOpt.text)}</strong></div>` : ''}
-                  </div>
-                  <div class="text-xs muted">💡 ${escapeHtml(q.explanation)}</div>
-                </div>
-              `;
-            } else if (q.type === 'fill') {
-              const ok = isFillCorrect(q, userVal);
-              return `
-                <div class="card stack" style="gap:8px;">
-                  <div class="row-between">
-                    <span class="badge">Bagian B · No. ${q.number}</span>
-                    <span class="badge ${ok ? 'badge-ok' : 'badge-err'}">${ok ? '✅ Benar' : '❌ Belum Tepat'}</span>
-                  </div>
-                  <div style="font-weight:700; font-size:15px;">${escapeHtml(q.prompt)}</div>
-                  <div class="text-sm">
-                    <div><span class="muted">Jawabanmu: </span><strong style="color:${ok ? 'var(--success)' : 'var(--error)'}">${userVal.trim() ? escapeHtml(userVal) : '(Belum dijawab)'}</strong></div>
-                    ${!ok ? `<div><span class="muted">Jawaban benar: </span><strong style="color:var(--success)">${escapeHtml(q.displayAnswer)}</strong></div>` : ''}
-                  </div>
-                  <div class="text-xs muted">💡 ${escapeHtml(q.explanation)}</div>
-                </div>
-              `;
-            } else {
-              const rating = state.essayRatings[q.id] || '';
-              return `
-                <div class="card stack" style="gap:10px;">
-                  <div class="row-between">
-                    <span class="badge">Bagian C · No. ${q.number} (Uraian)</span>
-                    <span class="badge badge-neutral">Cek Mandiri</span>
-                  </div>
-                  <div style="font-weight:700; font-size:15px;">${escapeHtml(q.prompt)}</div>
-                  <div class="mini-box text-sm">
-                    <div class="text-xs muted" style="font-weight:700; margin-bottom:4px;">Jawabanmu:</div>
-                    <div class="pre-line">${userVal.trim() ? escapeHtml(userVal) : '<em class="muted">(Belum dijawab)</em>'}</div>
-                  </div>
-                  <div class="box-info text-sm">
-                    <div class="text-xs" style="font-weight:800; color:var(--primary); margin-bottom:4px;">📘 Contoh Jawaban Benar:</div>
-                    <div class="pre-line">${escapeHtml(q.sampleAnswer)}</div>
-                  </div>
-                  <div class="chip-wrap no-print">
-                    <button type="button" onclick="rateEssay('${q.id}','full')" class="btn btn-sm ${rating === 'full' ? 'btn-success' : ''}">✅ Benar</button>
-                    <button type="button" onclick="rateEssay('${q.id}','partial')" class="btn btn-sm" style="${rating === 'partial' ? 'background:var(--warning);border-color:var(--warning);color:#fff;' : ''}">🟡 Sebagian</button>
-                    <button type="button" onclick="rateEssay('${q.id}','review')" class="btn btn-sm" style="${rating === 'review' ? 'background:var(--error);border-color:var(--error);color:#fff;' : ''}">📝 Belajar Lagi</button>
-                  </div>
-                </div>
-              `;
-            }
-          }).join('')}
         </div>
       `;
     }
 
     // ---------------- ACTIONS ----------------
-    function setMode(m) { state.mode = m; saveState(); render(); }
     function selectClass(cls) {
       const el = document.getElementById('nameInput');
       if (el) state.studentName = el.value;
@@ -1469,6 +987,7 @@
       state.formError = '';
       saveState(); render();
     }
+
     function startQuiz() {
       const el = document.getElementById('nameInput');
       if (el) state.studentName = el.value.trim();
@@ -1489,57 +1008,58 @@
       saveState(); render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
     function goHome() { state.screen = 'welcome'; state.showMap = false; saveState(); render(); }
     function backToQuiz() { state.screen = 'quiz'; saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
     function resetQuiz() {
-      state.answers = {}; state.checkedPractice = {}; state.hintsShown = {};
-      state.essayRatings = {}; state.currentIndex = 0; state.showMap = false;
-      state.showFinishModal = false; state.screen = 'quiz';
-      saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      state.answers = {};
+      state.currentIndex = 0;
+      state.showMap = false;
+      state.showFinishModal = false;
+      state.screen = 'quiz';
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
     function selectMcq(qid, key) {
       state.answers[qid] = key;
-      if (state.mode === 'practice') state.checkedPractice[qid] = true;
       saveState(); render();
     }
+
     function updateTextAnswer(qid, val) {
       state.answers[qid] = val;
-      if (state.checkedPractice[qid]) delete state.checkedPractice[qid];
       saveState();
     }
-    function checkPracticeAnswer(qid) {
-      const q = QUESTIONS.find(x => x.id === qid);
-      state.checkedPractice[qid] = q && q.type === 'essay' ? !state.checkedPractice[qid] : true;
-      saveState(); render();
-    }
-    function toggleHint(qid) { state.hintsShown[qid] = !state.hintsShown[qid]; saveState(); render(); }
-    function toggleWordBank() { state.showWordBank = !state.showWordBank; saveState(); render(); }
-    function pickWordBank(qid, w) {
-      state.answers[qid] = w;
-      if (state.checkedPractice[qid]) delete state.checkedPractice[qid];
-      saveState(); render();
-    }
+
     function toggleMap() { state.showMap = !state.showMap; render(); }
+
     function goToQuestion(idx) {
       state.currentIndex = Math.max(0, Math.min(QUESTIONS.length - 1, idx));
       state.showFinishModal = false;
-      saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+
     function prevQuestion() { if (state.currentIndex > 0) goToQuestion(state.currentIndex - 1); }
     function nextQuestion() { if (state.currentIndex < QUESTIONS.length - 1) goToQuestion(state.currentIndex + 1); }
+
     function confirmFinish() {
       if (QUESTIONS.length - countAnswered() > 0) {
         state.showFinishModal = true; render(); return;
       }
       finishNow();
     }
+
     function closeFinishModal() { state.showFinishModal = false; render(); }
+
     function finishNow() {
-      state.showFinishModal = false; state.showMap = false; state.screen = 'results';
-      saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      state.showFinishModal = false;
+      state.showMap = false;
+      state.screen = 'results';
+      saveState(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function setReviewFilter(f) { state.reviewFilter = f; render(); }
-    function rateEssay(qid, r) { state.essayRatings[qid] = r; saveState(); render(); }
 
     function render() {
       const app = document.getElementById('app');
